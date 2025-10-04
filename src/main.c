@@ -7,8 +7,10 @@
 #include <zephyr/kernel.h>
 #include <zephyr/bluetooth/bluetooth.h>
 #include <zephyr/bluetooth/services/nus.h>
+#include <zephyr/usb/usb_device.h>
+#include <zephyr/drivers/uart.h>
 
-#define DEVICE_NAME		CONFIG_BT_DEVICE_NAME
+#define DEVICE_NAME		"ZephyrADA"
 #define DEVICE_NAME_LEN		(sizeof(DEVICE_NAME) - 1)
 
 static const struct bt_data ad[] = {
@@ -46,7 +48,7 @@ struct bt_nus_cb nus_listener = {
 int main(void)
 {
 	int err;
-
+	
 	printk("Sample - Bluetooth Peripheral NUS\n");
 
 	err = bt_nus_cb_register(&nus_listener, NULL);
